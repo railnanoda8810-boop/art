@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第3学年 美術 1学期末テスト 完全対策マスター</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --bg-color: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #95a5a6;
+        }
+
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 2.2em;
+            border-bottom: 4px solid var(--secondary);
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-size: 1.5em;
+            border-left: 6px solid var(--secondary);
+            padding-left: 15px;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #ebf5fb, transparent);
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        /* --- まとめセクション --- */
+        .summary-card {
+            background-color: #fdfefe;
+            border: 2px solid #e8f6f3;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .summary-title {
+            font-weight: 700;
+            font-size: 1.2em;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .summary-title::before {
+            content: "📌";
+            margin-right: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .checklist li {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .checklist li:hover {
+            background-color: #f4f6f7;
+        }
+
+        .checklist label {
+            display: flex;
+            align-items: flex-start;
+            cursor: pointer;
+            font-size: 1.05em;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-top: 6px;
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--success);
+            cursor: pointer;
+        }
+
+        .checklist input[type="checkbox"]:checked + span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .checklist span {
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .highlight {
+            color: #d35400;
+            font-weight: bold;
+        }
+
+        /* --- クイズセクション --- */
+        .quiz-card {
+            background-color: #fff;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: border-color 0.3s;
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .options li {
+            margin-bottom: 12px;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .options label:hover {
+            background-color: #e9ecef;
+            border-color: #ced4da;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: var(--secondary);
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .feedback-correct {
+            background-color: #e8f8f5;
+            color: #117a65;
+            border: 1px solid #d1f2eb;
+        }
+
+        .feedback-wrong {
+            background-color: #fdedec;
+            color: #c0392b;
+            border: 1px solid #fadbd8;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: white;
+            background-color: var(--secondary);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-top: 40px;
+            box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+        }
+
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .submit-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px rgba(52, 152, 219, 0.3);
+        }
+
+        #result-area {
+            display: none;
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.4em;
+            font-weight: bold;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎨 美術 期末テスト 完全対策マスター</h1>
+
+    <h2>📖 第1部：暗記チェックリスト（クリックで暗記完了！）</h2>
+
+    <div class="summary-card">
+        <div class="summary-title">空間と奥行きを表す「図法・技法」</div>
+        <ul class="checklist">
+            <li><label><input type="checkbox"><span><strong>一点透視図法</strong>：消失点が1つ。真正面から見た形や、まっすぐ奥へ続く道を描くのに適している。</span></label></li>
+            <li><label><input type="checkbox"><span><strong>二点透視図法</strong>：消失点が左右に2つ。建物を<span class="highlight">斜めの位置</span>から見て描くのに適している。</span></label></li>
+            <li><label><input type="checkbox"><span><strong>三点透視図法</strong>：消失点が3つ。高層ビルを下から<span class="highlight">見上げたり</span>、上から<span class="highlight">見下ろしたり</span>して描くのに適している。</span></label></li>
+            <li><label><input type="checkbox"><span><strong>空気遠近法</strong>：遠くのものを<span class="highlight">淡く（薄く）</span>、近くのものを濃くはっきり描くことで遠近感を表す。</span></label></li>
+            <li><label><input type="checkbox"><span><strong>マーブリング</strong>：水面に絵の具を浮かべ、偶然できた模様を紙に写し取る技法。</span></label></li>
+        </ul>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-title">京都・奈良の伝統建築と庭園</div>
+        <ul class="checklist">
+            <li><label><input type="checkbox"><span><strong>法隆寺 金堂（こんどう）</strong>：現存する<span class="highlight">世界最古の木造建築</span>。</span></label></li>
+            <li><label><input type="checkbox"><span><strong>平等院 鳳凰堂（ほうおうどう）</strong>：極楽浄土の宮殿を模した建物。阿弥陀如来が安置され、10円玉のデザインにもなっている。</span></label></li>
+            <li><label><input type="checkbox"><span><strong>清水寺 本堂（舞台）</strong>：断崖に木材を格子状に組んで建てる<span class="highlight">「懸造り（かけづくり）」</span>という工法が用いられている。</span></label></li>
+            <li><label><input type="checkbox"><span><strong>鹿苑寺 金閣（きんかく）</strong>：金箔が貼られ、建物が映る美しい池（鏡湖池）がある。</span></label></li>
+            <li><label><input type="checkbox"><span><strong>龍安寺 石庭</strong>：水を使わず白砂と石で山水を表す<span class="highlight">「枯山水（かれさんすい）」</span>。15個の石が配置されている。</span></label></li>
+        </ul>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-title">【超重要】仏像の4階級ルールと見分け方</div>
+        <ul class="checklist">
+            <li><label><input type="checkbox"><span><strong>① 如来（社長）</strong>：悟りを開いた姿。<span class="highlight">肉髻（こぶ）</span>、<span class="highlight">白毫（額の白い毛）</span>、<span class="highlight">三道（首の3本のしわ）</span>があり、質素な布だけを着て<span class="highlight">蓮華座</span>に座る。</span></label></li>
+            <li><label><input type="checkbox"><span><strong>② 菩薩（副社長）</strong>：悟りを目指して<span class="highlight">「修行中」</span>。インドの貴族がモデルで、<span class="highlight">宝冠や装飾品</span>を身につけている。（例：弥勒菩薩）</span></label></li>
+            <li><label><input type="checkbox"><span><strong>③ 明王（指導係）</strong>：如来が変身した姿。言うことを聞かない人間を導くため、恐ろしい<span class="highlight">忿怒相（ふんぬそう）</span>をし、武器を持ち、背中に<span class="highlight">炎（火焔光）</span>を背負っている。</span></label></li>
+            <li><label><input type="checkbox"><span><strong>④ 天部（守護神）</strong>：元・他宗教の神様（スカウト組）。<br> ・ガードマン：甲冑を着て武器を持ち、足で<span class="highlight">邪鬼（じゃき）を踏む</span>。（例：十二神将、四天王）<br> ・福の神：美しい女神などの姿。（例：吉祥天女）</span></label></li>
+        </ul>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-title">美術文化の継承（文化財の復元）</div>
+        <ul class="checklist">
+            <li><label><input type="checkbox"><span><strong>名古屋城 本丸御殿</strong>：空襲で焼失したが、当時の技法や同じ素材を使って長年かけて<span class="highlight">復元された「建築物」</span>の代表例。</span></label></li>
+            <li><label><input type="checkbox"><span><strong>興福寺 阿修羅像</strong>：制作された当時の鮮やかな色彩に復元模造された「仏像（彫刻）」の例。</span></label></li>
+        </ul>
+    </div>
+
+
+    <h2>📝 第2部：総仕上げ 実力テスト（全15問）</h2>
+
+    <form id="quizForm">
+        
+        <div class="quiz-card" id="card-q1">
+            <div class="question-text">Q1. 建物を斜めの位置から見て描く場合に適している、水平線の両端に2つの消失点を持つ図法は何ですか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q1" value="wrong"> 一点透視図法</label></li>
+                <li><label><input type="radio" name="q1" value="correct"> 二点透視図法</label></li>
+                <li><label><input type="radio" name="q1" value="wrong"> 三点透視図法</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q1"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q2">
+            <div class="question-text">Q2. 東山魁夷の「黄山雨過」のように、遠くのものを淡くかすませて描くことで空間の奥行きを表す技法は何ですか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q2" value="wrong"> 色彩遠近法</label></li>
+                <li><label><input type="radio" name="q2" value="wrong"> 線遠近法</label></li>
+                <li><label><input type="radio" name="q2" value="correct"> 空気遠近法</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q2"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q3">
+            <div class="question-text">Q3. 水面に絵の具を浮かべて模様を作り、それを紙に写し取る技法は何ですか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q3" value="correct"> マーブリング</label></li>
+                <li><label><input type="radio" name="q3" value="wrong"> デカルコマニー</label></li>
+                <li><label><input type="radio" name="q3" value="wrong"> スパッタリング</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q3"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q4">
+            <div class="question-text">Q4. 水を使わず、白い砂と15個の石で大自然を表現した龍安寺の石庭の様式を何といいますか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q4" value="wrong"> 池泉回遊式</label></li>
+                <li><label><input type="radio" name="q4" value="correct"> 枯山水</label></li>
+                <li><label><input type="radio" name="q4" value="wrong"> 浄土式庭園</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q4"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q5">
+            <div class="question-text">Q5. 清水寺の舞台のように、断崖や急斜面に木材を組んで建てる伝統的な工法は何ですか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q5" value="correct"> 懸造り</label></li>
+                <li><label><input type="radio" name="q5" value="wrong"> 書院造り</label></li>
+                <li><label><input type="radio" name="q5" value="wrong"> 合掌造り</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q5"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q6">
+            <div class="question-text">Q6. 現存する「世界最古の木造建築」として知られる法隆寺の建物は何ですか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q6" value="wrong"> 南大門</label></li>
+                <li><label><input type="radio" name="q6" value="correct"> 金堂</label></li>
+                <li><label><input type="radio" name="q6" value="wrong"> 鳳凰堂</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q6"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q7">
+            <div class="question-text">Q7. 空襲で焼失した後、当時の技法や素材を使って忠実に復元された「建築物」の例はどれですか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q7" value="correct"> 名古屋城 本丸御殿</label></li>
+                <li><label><input type="radio" name="q7" value="wrong"> 興福寺 阿修羅像</label></li>
+                <li><label><input type="radio" name="q7" value="wrong"> 東大寺 南大門</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q7"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q8">
+            <div class="question-text">Q8. 悟りを開いた「如来」の顔にある特徴で、知恵が詰まっているとされる頭の上の「こぶ」を何といいますか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q8" value="wrong"> 白毫（びゃくごう）</label></li>
+                <li><label><input type="radio" name="q8" value="wrong"> 三道（さんどう）</label></li>
+                <li><label><input type="radio" name="q8" value="correct"> 肉髻（にくけい）</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q8"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q9">
+            <div class="question-text">Q9. 仏像の中で、悟りを開くために「修行中」であり、宝冠や装身具を身につけているグループはどれですか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q9" value="wrong"> 如来</label></li>
+                <li><label><input type="radio" name="q9" value="correct"> 菩薩</label></li>
+                <li><label><input type="radio" name="q9" value="wrong"> 天部</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q9"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q10">
+            <div class="question-text">Q10. 広隆寺の「弥勒菩薩半跏思惟像」は、指先を頬に当てて何をしていますか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q10" value="wrong"> 説法（教えを説くこと）をしている</label></li>
+                <li><label><input type="radio" name="q10" value="correct"> 人々を救う方法について思索にふけっている</label></li>
+                <li><label><input type="radio" name="q10" value="wrong"> 敵を威嚇している</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q10"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q11">
+            <div class="question-text">Q11. 東大寺南大門にある筋肉たくましい「金剛力士像」を制作した鎌倉時代の代表的な仏師は誰ですか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q11" value="correct"> 運慶・快慶</label></li>
+                <li><label><input type="radio" name="q11" value="wrong"> 定朝・康慶</label></li>
+                <li><label><input type="radio" name="q11" value="wrong"> 雪舟・等伯</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q11"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q12">
+            <div class="question-text">Q12. 「明王」と「天部の武神」を見分ける際、明王だけが持つ決定的な特徴はどこですか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q12" value="wrong"> 武器を持っている</label></li>
+                <li><label><input type="radio" name="q12" value="wrong"> 怒った顔（忿怒相）をしている</label></li>
+                <li><label><input type="radio" name="q12" value="correct"> 背中に炎（火焔光）を背負っている</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q12"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q13">
+            <div class="question-text">Q13. 「天部」の武神像によく見られる、足元にある特徴は何ですか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q13" value="wrong"> ハスの花（蓮華座）の上に乗っている</label></li>
+                <li><label><input type="radio" name="q13" value="correct"> 煩悩などを表す邪鬼（じゃき）を踏みつけている</label></li>
+                <li><label><input type="radio" name="q13" value="wrong"> 足を組んで座っている</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q13"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q14">
+            <div class="question-text">Q14. 新薬師寺の「伐折羅（ばさら）像」など、薬師如来を守る12体の武神（天部）のグループを何といいますか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q14" value="correct"> 十二神将</label></li>
+                <li><label><input type="radio" name="q14" value="wrong"> 四天王</label></li>
+                <li><label><input type="radio" name="q14" value="wrong"> 五大明王</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q14"></div>
+        </div>
+
+        <div class="quiz-card" id="card-q15">
+            <div class="question-text">Q15. 美しい女性の姿をした「吉祥天女像」は、仏像の4階級のうちどれに含まれますか？</div>
+            <ul class="options">
+                <li><label><input type="radio" name="q15" value="wrong"> 菩薩</label></li>
+                <li><label><input type="radio" name="q15" value="wrong"> 如来</label></li>
+                <li><label><input type="radio" name="q15" value="correct"> 天部</label></li>
+            </ul>
+            <div class="feedback" id="feedback-q15"></div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="gradeQuiz()">💯 テストを採点する</button>
+    </form>
+
+    <div id="result-area"></div>
+
+</div>
+
+<script>
+    const explanations = {
+        q1: "正解：二点透視図法。真正面は一点透視、見上げ/見下ろしは三点透視図法です。",
+        q2: "正解：空気遠近法。大気の層によって遠くのものが淡く見える現象を利用した技法です。",
+        q3: "正解：マーブリング。「私の空」の表現などに使われる、偶然を利用した技法です。",
+        q4: "正解：枯山水（かれさんすい）。禅宗寺院の修行の場として造られました。",
+        q5: "正解：懸造り（かけづくり）。険しい地形でも建物を安定させるための伝統工法です。",
+        q6: "正解：金堂（こんどう）。法隆寺金堂は飛鳥時代に建てられた世界最古の木造建築です。",
+        q7: "正解：名古屋城 本丸御殿。阿修羅像は復元模造ですが「彫刻（仏像）」です。",
+        q8: "正解：肉髻（にくけい）。ちなみに額の白い毛は「白毫（びゃくごう）」です。",
+        q9: "正解：菩薩（ぼさつ）。如来になるために修行中なので、インドの貴族の姿をしています。",
+        q10: "正解：人々を救う方法について思索にふけっている。右手を頬に当てる「半跏思惟」のポーズです。",
+        q11: "正解：運慶・快慶。鎌倉時代を代表する慶派の仏師たちです。",
+        q12: "正解：背中に炎（火焔光）を背負っている。天部も武器を持ち怒っていますが、炎があるのは明王だけです。",
+        q13: "正解：煩悩などを表す邪鬼を踏みつけている。四天王や十二神将によく見られる特徴です。",
+        q14: "正解：十二神将。十二支を頭に乗せていることでも知られています。",
+        q15: "正解：天部。天部はインドの神々をスカウトしたグループなので、武神だけでなく美しい女神も含まれます（※菩薩ではないので注意！）。"
+    };
+
+    function gradeQuiz() {
+        let score = 0;
+        const total = 15;
+        
+        for (let i = 1; i <= total; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            const card = document.getElementById(`card-q${i}`);
+            const feedback = document.getElementById(`feedback-q${i}`);
+            
+            feedback.style.display = "block";
+            
+            if (selected) {
+                if (selected.value === "correct") {
+                    score++;
+                    card.style.borderColor = "var(--success)";
+                    feedback.className = "feedback feedback-correct";
+                    feedback.innerHTML = "⭕ <strong>正解！</strong><br>" + explanations[`q${i}`];
+                } else {
+                    card.style.borderColor = "var(--danger)";
+                    feedback.className = "feedback feedback-wrong";
+                    feedback.innerHTML = "❌ <strong>不正解...</strong><br>" + explanations[`q${i}`];
+                }
+            } else {
+                card.style.borderColor = "var(--warning)";
+                feedback.className = "feedback";
+                feedback.style.backgroundColor = "#fcf3cf";
+                feedback.style.color = "#d68910";
+                feedback.style.border = "1px solid #f7dc6f";
+                feedback.innerHTML = "⚠️ <strong>未回答です</strong><br>" + explanations[`q${i}`];
+            }
+        }
+
+        const resultArea = document.getElementById('result-area');
+        resultArea.style.display = "block";
+        
+        if (score === total) {
+            resultArea.style.backgroundColor = "#d4edda";
+            resultArea.style.color = "#155724";
+            resultArea.innerHTML = `🏆 満点おめでとう！${total}問中 ${score}問正解！<br>これで明日のテストは完璧ですね！自信を持って挑んでください！`;
+        } else if (score >= 12) {
+            resultArea.style.backgroundColor = "#d1ecf1";
+            resultArea.style.color = "#0c5460";
+            resultArea.innerHTML = `🌟 素晴らしい！${total}問中 ${score}問正解！<br>合格ライン突破です。間違えた問題だけリストで最終確認しましょう！`;
+        } else {
+            resultArea.style.backgroundColor = "#fff3cd";
+            resultArea.style.color = "#856404";
+            resultArea.innerHTML = `👍 よく頑張りました！${total}問中 ${score}問正解。<br>解説と上のチェックリストを読んで、もう一度チャレンジしてみましょう！`;
+        }
+        
+        // 採点後、結果エリアまでスクロール
+        resultArea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+
+</body>
+</html>
